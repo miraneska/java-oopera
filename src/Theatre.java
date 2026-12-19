@@ -32,7 +32,7 @@ public class Theatre {
 
         ballet.replaceActor(mironov, "Магомаев");
         ballet.printActors();
-        ballet.replaceActor(mironov, "Фокин");
+        opera.replaceActor(pavlova, "Фокин");
 
         ballet.showLibrettoText();
         opera.showLibrettoText();

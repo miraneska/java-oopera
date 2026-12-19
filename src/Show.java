@@ -4,13 +4,13 @@ public class Show {
     String title;
     int duration;
     Director director;
-    ArrayList<Actor> listOfActors;
+    private final ArrayList<Actor> listOfActors;
 
     public Show(String title, int duration, Director director, ArrayList<Actor> listOfActors) {
         this.title = title;
         this.duration = duration;
         this.director = director;
-        this.listOfActors = listOfActors;
+        this.listOfActors = new ArrayList<>(listOfActors);
     }
 
     public void printActors() {
@@ -29,6 +29,10 @@ public class Show {
     }
 
     public void replaceActor(Actor newActor, String surname) {
+        if (listOfActors.contains(newActor)) {
+            System.out.println("Такой актер уже играет в этом спектакле.");
+            return;
+        }
         for (int i = 0; i < listOfActors.size();  i++) {
             if (surname.equals(listOfActors.get(i).surname)) {
                 listOfActors.set(i, newActor);
